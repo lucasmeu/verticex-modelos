@@ -3,51 +3,167 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VerticeX — Modelos de site</title>
-<meta name="claude:search" content="Vitrine de modelos de site da VerticeX numa página com rolagem: restaurante, loja de carros com ficha técnica ao clicar, clínica estética, nail designer, salão de beleza, estética automotiva e barbearia, cada um com seu visual em tela cheia, sóbrio e profissional.">
+<title>VerticeX — Sites para o seu negócio</title>
+<meta name="description" content="A VerticeX cria sites para pequenos negócios de Porto Alegre. Planos Essencial R$130, Plus R$150 e Premium R$200. Escolha sua área e veja o modelo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Oswald:wght@500;600&family=DM+Serif+Display&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#060b1e;font-family:Inter,system-ui,sans-serif}html{scroll-behavior:smooth}
+body{margin:0;background:#060b1e;font-family:Inter,system-ui,sans-serif;color:#fff}
 a{color:inherit;text-decoration:none}
-.js .rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}.js .rv.on{opacity:1;transform:none}
-.btn{position:relative;overflow:hidden;display:inline-block;transition:transform .25s ease,box-shadow .25s ease}
-.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s ease}
-.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.3)}.btn:hover::after{transform:translateX(120%)}
-.card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}.card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.25)}
-.chip{transition:background .25s,color .25s,transform .25s}.chip:hover{background:#3d6dff;color:#fff;transform:translateY(-2px)}
+html{scroll-behavior:smooth}
+/* ---------- VIEWS ---------- */
+#models{display:none} body.mode-model #home{display:none} body.mode-model #models{display:block}
+#models section[data-model]{display:none}
+body[data-m="barbearia"] #models section[data-model="barbearia"]{display:block}body[data-m="restaurante"] #models section[data-model="restaurante"]{display:block}body[data-m="carros"] #models section[data-model="carros"]{display:block}body[data-m="estetica"] #models section[data-model="estetica"]{display:block}body[data-m="nails"] #models section[data-model="nails"]{display:block}body[data-m="salao"] #models section[data-model="salao"]{display:block}body[data-m="detail"] #models section[data-model="detail"]{display:block}
+/* ---------- HOME ---------- */
+.hx{position:relative;min-height:92vh;display:flex;align-items:center;justify-content:center;padding:120px 24px 90px;overflow:hidden;
+background:radial-gradient(620px circle at var(--x,50%) var(--y,35%),rgba(61,109,255,.33),transparent 60%),radial-gradient(circle at 50% 120%,#14214f,#060b1e 70%)}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px}
+.logo{font:700 26px 'Space Grotesk',sans-serif;letter-spacing:1px}.logo i{font-style:normal;color:#3d6dff}
+.hx h1{margin:0;font:700 clamp(42px,7vw,88px)/1 'Space Grotesk',sans-serif;letter-spacing:-2px}
+.hx h1 em{font-style:normal;color:#5b8cff}
+.lead{margin:0;max-width:640px;font-size:19px;line-height:1.55;color:#c4cff0}
+.cta{display:inline-flex;align-items:center;gap:8px;background:#3d6dff;color:#fff;padding:17px 28px;border-radius:12px;font-weight:700;transition:transform .25s,box-shadow .25s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(61,109,255,.4)}
+.ghost{display:inline-flex;padding:17px 28px;border-radius:12px;border:1px solid rgba(255,255,255,.22);font-weight:600;transition:background .25s}.ghost:hover{background:rgba(255,255,255,.07)}
+.blk{padding:110px 24px}.in{max-width:1180px;margin:0 auto}
+.eyebrow{font:600 13px Inter;letter-spacing:3px;color:#5b8cff;text-transform:uppercase}
+.h2{margin:12px 0 0;font:700 clamp(34px,4.6vw,56px)/1.05 'Space Grotesk',sans-serif;letter-spacing:-1px}
+.sub{color:#9fb0e0;font-size:18px;line-height:1.6;max-width:60ch;margin:16px 0 0}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:48px}
+.feat{background:#0b1330;border:1px solid #1b2652;border-radius:16px;padding:28px}
+.feat b{display:block;font:600 21px 'Space Grotesk',sans-serif;margin:14px 0 8px}.feat p{margin:0;color:#9fb0e0;line-height:1.6}
+.ic{width:44px;height:44px;border-radius:12px;background:rgba(61,109,255,.15);display:grid;place-items:center;color:#7aa0ff;font:700 18px 'Space Grotesk',sans-serif}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;margin-top:52px;align-items:stretch}
+.plan{position:relative;background:#0b1330;border:1px solid #1b2652;border-radius:20px;padding:34px 30px;display:flex;flex-direction:column;gap:14px;transition:transform .3s,border-color .3s}
+.plan:hover{transform:translateY(-6px);border-color:#3d6dff}
+.plan.hot{background:linear-gradient(180deg,#13205a,#0b1330);border-color:#3d6dff}
+.badge{position:absolute;top:-13px;left:30px;background:#3d6dff;font:700 12px Inter;letter-spacing:1px;padding:6px 12px;border-radius:999px;text-transform:uppercase}
+.plan-n{font:600 22px 'Space Grotesk',sans-serif}.plan-p{font:700 58px/1 'Space Grotesk',sans-serif;letter-spacing:-2px}.plan-p small{font-size:22px;margin-right:4px;color:#9fb0e0;letter-spacing:0}
+.plan p{margin:0;color:#9fb0e0}.plan ul{margin:6px 0 10px;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;flex:1}
+.plan li{padding-left:28px;position:relative;line-height:1.45;color:#dfe6ff}.plan li::before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:50%;background:rgba(61,109,255,.2);box-shadow:inset 0 0 0 5px #3d6dff}
+.pbtn{text-align:center;padding:15px;border-radius:12px;border:1px solid #3d6dff;font-weight:600;transition:background .25s}.pbtn:hover,.plan.hot .pbtn{background:#3d6dff}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:44px}
+.tile{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;display:block;border:1px solid #1b2652;transition:transform .35s,border-color .35s}
+.tile:hover{transform:translateY(-6px);border-color:#3d6dff}
+.tile-img{position:absolute;inset:0}.tile-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s}.tile:hover img{transform:scale(1.06)}
+.tile-mono{position:absolute;inset:0;display:grid;place-items:center;font:italic 600 64px 'Playfair Display',serif;color:#c9a45c}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(4,8,22,.92))}
+.tile-t{position:absolute;left:22px;right:22px;bottom:20px;z-index:1;display:flex;flex-direction:column;gap:4px}.tile-t b{font:600 22px 'Space Grotesk',sans-serif}.tile-t span{color:#9fb0e0;font-size:14px}
+.picker{display:inline-flex;gap:6px;padding:6px;border-radius:999px;background:#0b1330;border:1px solid #1b2652;margin-top:28px;flex-wrap:wrap}
+.picker button{border:0;background:none;color:#9fb0e0;font:600 14px Inter;padding:10px 18px;border-radius:999px;cursor:pointer}
+.picker button.on{background:#3d6dff;color:#fff}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:44px;counter-reset:s}
+.step{border-top:1px solid #24306a;padding-top:22px}.step::before{counter-increment:s;content:"0" counter(s);font:700 15px 'Space Grotesk',sans-serif;color:#5b8cff}
+.step b{display:block;font:600 21px 'Space Grotesk',sans-serif;margin:10px 0 6px}.step p{margin:0;color:#9fb0e0;line-height:1.6}
+.foot{text-align:center;padding:120px 24px 80px;background:radial-gradient(circle at 50% 0,#14214f,#060b1e 70%)}
+/* ---------- MODEL BAR ---------- */
+.mbar{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:10px;padding:7px;border-radius:999px;background:rgba(8,10,20,.82);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);font:500 13px Inter;color:#e6ebff;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100% - 20px)}
+body:not(.mode-model) .mbar{display:none}
+.mbar .back{padding:9px 14px;border-radius:999px;color:#c9d2f5;white-space:nowrap}.mbar .back:hover{background:rgba(255,255,255,.08)}
+.seg{display:flex;gap:3px;background:rgba(255,255,255,.06);padding:3px;border-radius:999px}
+.seg button{border:0;background:none;color:#aab4dc;font:600 13px Inter;padding:9px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.seg button small{font-weight:500;opacity:.75;margin-left:4px}
+.seg button.on{background:var(--accent,#3d6dff);color:#0b0b0b}
+.mbar .want{padding:9px 16px;border-radius:999px;background:#3d6dff;color:#fff;font-weight:600;white-space:nowrap}
+.pinfo{position:fixed;left:16px;bottom:16px;z-index:30;max-width:300px;padding:14px 16px;border-radius:14px;background:rgba(8,10,20,.85);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);font:13px/1.5 Inter;color:#cdd5f5}
+body:not(.mode-model) .pinfo{display:none}.pinfo b{color:#fff}
+.mend{display:none;text-align:center;padding:90px 24px;background:#060b1e}body.mode-model .mend{display:block}
+@media(max-width:760px){.mbar{top:auto;bottom:10px;flex-wrap:wrap;justify-content:center;border-radius:18px}.mbar .want{display:none}.seg button small{display:none}.pinfo{display:none}}
+.toast{position:fixed;left:50%;top:80px;transform:translate(-50%,-10px);opacity:0;z-index:40;background:#fff;color:#111;padding:10px 16px;border-radius:10px;font:500 14px Inter;transition:.3s;pointer-events:none}.toast.on{opacity:1;transform:translate(-50%,0)}
+/* ---------- PLAN EFFECTS ---------- */
+/* reveal (home + Plus + Premium) */
+.js .rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}.js .rv.on{opacity:1;transform:none}
+/* Essencial: tudo parado */
+body.p-essencial #models .rv{opacity:1!important;transform:none!important}
+body.p-essencial #models *{transition:none!important;animation:none!important}
+body.p-essencial #models .card:hover,body.p-essencial #models .btn:hover{transform:none!important;box-shadow:none!important}
+body.p-essencial #models .btn::after{display:none}
+/* hover e brilho de botão (Plus e Premium) */
+#models .btn{position:relative;overflow:hidden;display:inline-block;transition:transform .25s,box-shadow .25s}
+#models .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s}
+#models .btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.3)}#models .btn:hover::after{transform:translateX(120%)}
+#models .card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}#models .card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.25)}
 .gold:hover{border-color:#c9a45c;background:rgba(201,164,92,.08)}
+/* Premium */
+.glow,.halo,.prog{display:none}
+body.mode-model.p-premium .glow,body.mode-model.p-premium .halo,body.mode-model.p-premium .prog{display:block}
+.halo{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:25;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 30%,transparent),transparent 65%);mix-blend-mode:screen;will-change:transform}
+.glow{position:fixed;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;pointer-events:none;z-index:26;background:#fff;box-shadow:0 0 18px 6px var(--accent),0 0 50px 14px color-mix(in srgb,var(--accent) 60%,transparent);will-change:transform}
+.prog{position:fixed;top:0;left:0;height:3px;z-index:31;background:var(--accent);width:0;box-shadow:0 0 12px var(--accent)}
+body.p-premium #models .ph img{transform:scale(1.14) translateY(var(--py,0px));transition:none}
+body.p-premium #models .rv.on{transition-delay:var(--d,0s)}
+body.p-premium #models h2{background-size:200% 100%}
+body.p-premium #models .card{transform-style:preserve-3d}
+body.p-premium #models .rv h2,body.p-premium #models h2.rv{animation:none}
+body.p-premium #models .rv.on h2{animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{clip-path:inset(0 0 100% 0);transform:translateY(30px)}to{clip-path:inset(0 0 0 0);transform:none}}
 .float{animation:fl 6s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-14px)}}
-.prog{position:fixed;top:0;left:0;height:3px;background:#3d6dff;z-index:10;width:0}
-.vnav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:9;display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(10,12,18,.8);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);font:500 13px Inter,sans-serif;opacity:0;pointer-events:none;transition:opacity .3s}
-.vnav.show{opacity:1;pointer-events:auto}.vnav a{padding:8px 12px;border-radius:999px;color:#dfe6ff}.vnav a:hover,.vnav a.act{background:#3d6dff;color:#fff}
-@media(max-width:900px){.vnav{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
-<div class="prog" id="prog"></div>
-<nav class="vnav" id="vnav" aria-label="Modelos"><a href="#restaurante">Restaurante</a><a href="#carros">Carros</a><a href="#estetica">Estética</a><a href="#nails">Nails</a><a href="#salao">Salão</a><a href="#detail">Automotiva</a><a href="#barbearia">Barbearia</a></nav>
-<div style="font-family: Inter, system-ui, sans-serif; color: #fff; width: 100%; overflow-x: hidden">
-<section id="hero" style="position: relative; min-height: 820px; display: flex; align-items: center; justify-content: center; padding: 96px 24px; box-sizing: border-box; background: radial-gradient(600px circle at var(--x,50%) var(--y,40%), rgba(61,109,255,.35), transparent 60%), radial-gradient(circle at 50% 120%, #14214f, #060b1e 70%); overflow: hidden">
-<div style="position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 56px 56px" aria-hidden="true"></div>
-<div style="position: relative; max-width: 980px; display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center">
-<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px; letter-spacing: 1px">V<span style="color: #3d6dff">X</span> <span style="font-weight: 500; font-size: 16px; color: #9fb0e0">VerticeX</span></div>
-<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(44px, 7vw, 92px); line-height: 1; letter-spacing: -2px">Um site que <span style="color: #5b8cff">trabalha</span> pelo seu negócio</h1>
-<p style="margin: 0; max-width: 640px; font-size: 20px; line-height: 1.5; color: #c4cff0">Role a página e veja como ficaria o seu. Cada parte abaixo é um modelo que a gente adapta com o seu nome, suas fotos e seu WhatsApp.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">
-<a href="#restaurante" class="chip" style="padding: 12px 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); font-size: 15px">Restaurante</a>
-<a href="#carros" class="chip" style="padding: 12px 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); font-size: 15px">Loja de carros</a>
-<a href="#estetica" class="chip" style="padding: 12px 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); font-size: 15px">Clínica estética</a>
-<a href="#nails" class="chip" style="padding: 12px 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); font-size: 15px">Nail designer</a>
-<a href="#salao" class="chip" style="padding: 12px 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); font-size: 15px">Salão de beleza</a>
-<a href="#detail" class="chip" style="padding: 12px 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); font-size: 15px">Estética automotiva</a>
-<a href="#barbearia" class="chip" style="padding: 12px 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); font-size: 15px">Barbearia</a>
+<body class="p-premium">
+<div class="prog" id="prog"></div><div class="halo" id="halo"></div><div class="glow" id="glow"></div><div class="toast" id="toast"></div>
+
+<nav class="mbar" aria-label="Modelo">
+<a href="#/" class="back">← Modelos</a>
+<div class="seg" role="tablist" aria-label="Plano">
+<button data-p="essencial">Essencial<small>R$130</small></button><button data-p="plus">Plus<small>R$150</small></button><button data-p="premium">Premium<small>R$200</small></button>
 </div>
-<div class="float" style="margin-top: 24px; font-size: 13px; letter-spacing: 3px; color: #7f8fc0">ROLE PARA BAIXO ↓</div>
+<a href="#/" class="want" id="want">Quero este</a>
+</nav>
+<div class="pinfo" id="pinfo"></div>
+
+<main id="home">
+<section class="hx" id="hx">
+<div class="grid-bg" aria-hidden="true"></div>
+<div style="position:relative;max-width:980px;display:flex;flex-direction:column;align-items:center;gap:26px;text-align:center">
+<div class="logo">V<i>X</i> <span style="font:500 16px Inter;color:#9fb0e0">VerticeX</span></div>
+<h1>Sites que fazem o seu negócio <em>ser encontrado</em></h1>
+<p class="lead">A VerticeX cria o site da sua empresa: bonito, rápido no celular e com botão direto para o seu WhatsApp. A partir de R$130.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a href="#areas" class="cta">Ver modelos por área</a><a href="#planos" class="ghost">Conhecer os planos</a></div>
+<div class="float" style="margin-top:20px;font-size:12px;letter-spacing:3px;color:#7f8fc0">ROLE PARA BAIXO ↓</div>
 </div>
 </section>
+
+<section class="blk"><div class="in">
+<div class="rv"><div class="eyebrow">O que a gente faz</div><h2 class="h2">Seu negócio com uma vitrine própria na internet</h2>
+<p class="sub">Quem procura no Google quer um link pra abrir. A gente monta esse link com o seu nome, suas fotos e tudo que o cliente precisa ver antes de chamar.</p></div>
+<div class="feats">
+<div class="feat rv"><div class="ic">01</div><b>Site com a sua cara</b><p>Cores, fotos e textos do seu negócio. Nada de modelo genérico.</p></div>
+<div class="feat rv"><div class="ic">02</div><b>Feito para o celular</b><p>Abre rápido e fica bonito na tela onde o seu cliente está.</p></div>
+<div class="feat rv"><div class="ic">03</div><b>Cliente direto no WhatsApp</b><p>Botão para chamar, reservar ou agendar em um toque.</p></div>
+</div></div></section>
+
+<section class="blk" id="planos" style="background:#070d26"><div class="in">
+<div class="rv" style="text-align:center"><div class="eyebrow">Planos</div><h2 class="h2">Escolha o seu nível</h2><p class="sub" style="margin-left:auto;margin-right:auto">Os três têm visual profissional. O que muda é o movimento: do mais sóbrio ao mais impressionante.</p></div>
+<div class="plans"><div class="plan rv" data-plan="essencial"><div class="plan-n">Essencial</div><div class="plan-p"><small>R$</small>130</div><p>Bonito, limpo e direto ao ponto.</p><ul><li>Site de uma página com a sua cara</li><li>Botão direto para o seu WhatsApp</li><li>Serviços, fotos, mapa e horários</li><li>Rápido no celular</li><li>Sem animações nem efeitos</li></ul><a href="#areas" class="pbtn" data-pick="essencial">Ver exemplo no Essencial</a></div><div class="plan rv" data-plan="plus"><div class="plan-n">Plus</div><div class="plan-p"><small>R$</small>150</div><p>Com movimento na medida certa.</p><ul><li>Tudo do Essencial</li><li>Conteúdo que aparece suave ao rolar</li><li>Botões e cards que reagem ao toque</li><li>Galeria de fotos em destaque</li></ul><a href="#areas" class="pbtn" data-pick="plus">Ver exemplo no Plus</a></div><div class="plan rv hot" data-plan="premium"><div class="badge">Mais completo</div><div class="plan-n">Premium</div><div class="plan-p"><small>R$</small>200</div><p>Para impressionar de primeira.</p><ul><li>Tudo do Plus</li><li>Bolinha de luz que acompanha o cursor</li><li>Fotos com efeito de profundidade (paralaxe)</li><li>Cards em 3D, barra de progresso e textos animados</li></ul><a href="#areas" class="pbtn" data-pick="premium">Ver exemplo no Premium</a></div></div>
+</div></section>
+
+<section class="blk" id="areas"><div class="in">
+<div class="rv" style="text-align:center"><div class="eyebrow">Modelos</div><h2 class="h2">Qual é a sua área?</h2><p class="sub" style="margin-left:auto;margin-right:auto">Toque na sua área para ver o modelo. Lá dentro você troca entre Essencial, Plus e Premium e vê a diferença na hora.</p>
+<div class="picker" id="picker" aria-label="Plano para abrir"><button data-pp="essencial">Abrir no Essencial</button><button data-pp="plus">Plus</button><button data-pp="premium" class="on">Premium</button></div></div>
+<div class="tiles"><a class="tile rv" href="#/barbearia" data-go="barbearia"><div class="tile-img" style="background:linear-gradient(135deg,#2a241a,#0f0d0a)"><span class="tile-mono">NC</span></div><div class="tile-t"><b>Barbearia</b><span>Ver modelo →</span></div></a><a class="tile rv" href="#/restaurante" data-go="restaurante"><div class="tile-img" style=""><img src="vx-rest-principal.jpg" alt="Restaurante" loading="lazy"></div><div class="tile-t"><b>Restaurante</b><span>Ver modelo →</span></div></a><a class="tile rv" href="#/carros" data-go="carros"><div class="tile-img" style=""><img src="vx-car-destaque.jpg" alt="Loja de carros" loading="lazy"></div><div class="tile-t"><b>Loja de carros</b><span>Ver modelo →</span></div></a><a class="tile rv" href="#/estetica" data-go="estetica"><div class="tile-img" style=""><img src="vx-est-principal.jpg" alt="Clínica estética" loading="lazy"></div><div class="tile-t"><b>Clínica estética</b><span>Ver modelo →</span></div></a><a class="tile rv" href="#/nails" data-go="nails"><div class="tile-img" style=""><img src="vx-nail-principal.jpg" alt="Nail designer" loading="lazy"></div><div class="tile-t"><b>Nail designer</b><span>Ver modelo →</span></div></a><a class="tile rv" href="#/salao" data-go="salao"><div class="tile-img" style=""><img src="vx-salao-principal.jpg" alt="Salão de beleza" loading="lazy"></div><div class="tile-t"><b>Salão de beleza</b><span>Ver modelo →</span></div></a><a class="tile rv" href="#/detail" data-go="detail"><div class="tile-img" style=""><img src="vx-detail-depois.jpg" alt="Estética automotiva" loading="lazy"></div><div class="tile-t"><b>Estética automotiva</b><span>Ver modelo →</span></div></a></div>
+</div></section>
+
+<section class="blk" style="background:#070d26"><div class="in">
+<div class="rv"><div class="eyebrow">Como funciona</div><h2 class="h2">Do primeiro oi ao site no ar</h2></div>
+<div class="steps">
+<div class="step rv"><b>Escolha área e plano</b><p>Veja os modelos e diga qual combina com você.</p></div>
+<div class="step rv"><b>Mande o básico</b><p>Nome, logo, fotos e serviços. O resto é com a gente.</p></div>
+<div class="step rv"><b>Receba a prévia grátis</b><p>Você vê o site pronto antes de pagar e só aprova se gostar.</p></div>
+</div></div></section>
+
+<section class="foot"><div class="rv" style="max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:22px;align-items:center">
+<h2 class="h2" style="margin:0">Vamos montar o <span style="color:#5b8cff">seu</span>?</h2>
+<p class="sub" style="margin:0">Essencial R$130 · Plus R$150 · Premium R$200. Prévia grátis antes de pagar.</p>
+<a href="#" class="cta wa">Chamar no WhatsApp</a>
+<div class="logo" style="margin-top:26px;font-size:20px">V<i>X</i> <span style="font:500 14px Inter;color:#7f8fc0">@_verticex_</span></div>
+</div></section>
+</main>
+
+<div id="models">
 <style>
 .sec{padding:110px 24px;box-sizing:border-box}.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:46px}
 .split{display:flex;flex-wrap:wrap;gap:44px;align-items:center}.split>*{flex:1 1 420px}
@@ -61,7 +177,7 @@ a{color:inherit;text-decoration:none}
 </style>
 
 <!-- RESTAURANTE -->
-<section id="restaurante" class="sec" style="background:#121010;color:#efe7dc">
+<section id="restaurante" data-model="restaurante" class="sec" style="background:#121010;color:#efe7dc">
 <div class="wrap">
 <div class="split rv">
 <div><div class="kick" style="color:#d08a4a">Restaurante</div>
@@ -99,7 +215,7 @@ a{color:inherit;text-decoration:none}
 #carDlg.open{display:flex}
 .dlg{background:#0e0e10;border:1px solid #2c2d32;border-radius:8px;max-width:880px;width:100%;max-height:90vh;overflow:auto;color:#eee;font-family:Inter}
 </style>
-<section id="carros" class="sec" style="background:#0b0b0c;color:#f1f1f1">
+<section id="carros" data-model="carros" class="sec" style="background:#0b0b0c;color:#f1f1f1">
 <div class="wrap">
 <div class="split rv">
 <div><div class="kick" style="color:#d8343c">Loja de carros</div>
@@ -114,7 +230,7 @@ a{color:inherit;text-decoration:none}
 <div id="carDlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="dlg"><div id="dlgBody"></div></div></div>
 
 <!-- ESTÉTICA -->
-<section id="estetica" class="sec" style="background:#efe7df;color:#3e3029">
+<section id="estetica" data-model="estetica" class="sec" style="background:#efe7df;color:#3e3029">
 <div class="wrap">
 <div class="split rv">
 <div><div class="kick" style="color:#9a7658">Clínica estética</div>
@@ -132,7 +248,7 @@ a{color:inherit;text-decoration:none}
 </section>
 
 <!-- NAIL DESIGNER -->
-<section id="nails" class="sec" style="background:#0f0c0d;color:#f4eaea">
+<section id="nails" data-model="nails" class="sec" style="background:#0f0c0d;color:#f4eaea">
 <div class="wrap">
 <div class="split rv">
 <div><div class="kick" style="color:#d79a92">Nail designer</div>
@@ -152,7 +268,7 @@ a{color:inherit;text-decoration:none}
 </section>
 
 <!-- SALÃO DE BELEZA -->
-<section id="salao" class="sec" style="background:#f6f3ef;color:#2b2326">
+<section id="salao" data-model="salao" class="sec" style="background:#f6f3ef;color:#2b2326">
 <div class="wrap">
 <div class="split rv">
 <div class="ph" style="aspect-ratio:4/3;background:#e2d9d1;color:#8c7f78"><img src="vx-salao-principal.jpg" alt="Foto do salão" loading="lazy"></div>
@@ -179,7 +295,7 @@ a{color:inherit;text-decoration:none}
 </section>
 
 <!-- ESTÉTICA AUTOMOTIVA -->
-<section id="detail" class="sec" style="background:#0c1116;color:#e9f0f5">
+<section id="detail" data-model="detail" class="sec" style="background:#0c1116;color:#e9f0f5">
 <div class="wrap">
 <div class="split rv">
 <div><div class="kick" style="color:#8fb8d6">Estética automotiva</div>
@@ -191,14 +307,14 @@ a{color:inherit;text-decoration:none}
 <div class="ph" style="aspect-ratio:4/3;background:#25313b;color:#8aa0b2"><img src="vx-detail-depois.jpg" alt="Depois" loading="lazy"><span>Depois</span></div></div>
 </div>
 <div class="g3 rv">
-<div class="card" style="border:1px solid #223039;padding:26px;border-radius:4px;display:flex;flex-direction:column;gap:8px"><div class="row"><b style="font:600 19px 'Space Grotesk'">Lavagem detalhada</b><span style="font-weight:600">R$ 120</span></div><span style="color:#8ea1b0;font-size:15px">Externa, interna, rodas e pneus</span></div>
-<div class="card" style="border:1px solid #223039;padding:26px;border-radius:4px;display:flex;flex-direction:column;gap:8px"><div class="row"><b style="font:600 19px 'Space Grotesk'">Polimento técnico</b><span style="font-weight:600">R$ 450</span></div><span style="color:#8ea1b0;font-size:15px">Remove riscos leves e devolve o brilho</span></div>
-<div class="card" style="border:1px solid #223039;padding:26px;border-radius:4px;display:flex;flex-direction:column;gap:8px"><div class="row"><b style="font:600 19px 'Space Grotesk'">Vitrificação</b><span style="font-weight:600">R$ 1.200</span></div><span style="color:#8ea1b0;font-size:15px">Proteção da pintura por até 2 anos</span></div>
+<div class="card" style="border:1px solid #223039;padding:26px;border-radius:4px;display:flex;flex-direction:column;gap:8px"><div class="row"><b style="font:600 19px 'Space Grotesk',sans-serif">Lavagem detalhada</b><span style="font-weight:600">R$ 120</span></div><span style="color:#8ea1b0;font-size:15px">Externa, interna, rodas e pneus</span></div>
+<div class="card" style="border:1px solid #223039;padding:26px;border-radius:4px;display:flex;flex-direction:column;gap:8px"><div class="row"><b style="font:600 19px 'Space Grotesk',sans-serif">Polimento técnico</b><span style="font-weight:600">R$ 450</span></div><span style="color:#8ea1b0;font-size:15px">Remove riscos leves e devolve o brilho</span></div>
+<div class="card" style="border:1px solid #223039;padding:26px;border-radius:4px;display:flex;flex-direction:column;gap:8px"><div class="row"><b style="font:600 19px 'Space Grotesk',sans-serif">Vitrificação</b><span style="font-weight:600">R$ 1.200</span></div><span style="color:#8ea1b0;font-size:15px">Proteção da pintura por até 2 anos</span></div>
 </div>
 </div>
 </section>
 
-<section id="barbearia" style="background: #111; padding: 120px 24px; box-sizing: border-box">
+<section id="barbearia" data-model="barbearia" style="background: #111; padding: 120px 24px; box-sizing: border-box">
 <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 50px">
 <div class="rv" style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between">
 <div style="display: flex; flex-direction: column; gap: 14px; max-width: 620px">
@@ -221,20 +337,64 @@ a{color:inherit;text-decoration:none}
 </div>
 </div>
 </section>
-<section style="background: #060b1e; padding: 130px 24px; box-sizing: border-box; text-align: center">
-<div class="rv" style="max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; align-items: center">
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(36px, 5vw, 60px); line-height: 1.05">Gostou de algum? A gente monta o <span style="color: #5b8cff">seu</span>.</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #b4c0e6">Com seu nome, suas fotos, seu Google e botão direto para o seu WhatsApp. Rápido no celular.</p>
-<a href="#carros" class="btn" style="background: #3d6dff; padding: 20px 36px; border-radius: 12px; font-weight: 700; font-size: 18px">Quero meu site</a>
-<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; margin-top: 30px">V<span style="color: #3d6dff">X</span> <span style="font-weight: 500; font-size: 15px; color: #7f8fc0">@_verticex_</span></div>
+<section class="mend"><div style="max-width:700px;margin:0 auto;display:flex;flex-direction:column;gap:18px;align-items:center">
+<div class="eyebrow">Modelo VerticeX</div>
+<h2 class="h2" style="margin:0" id="mendT">Gostou desse?</h2>
+<p class="sub" style="margin:0">A gente adapta com o seu nome, suas fotos e o seu WhatsApp. Prévia grátis antes de pagar.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a href="#" class="cta wa">Quero este site</a><a href="#/" class="ghost">Ver outras áreas</a></div>
+</div></section>
 </div>
-</section>
-</div>
+
 <script>
 {
+const WA=''; // número da VerticeX com DDI, ex: '5551999999999'
+const NICHE={"barbearia": {"n": "Barbearia", "brand": "Navalha Club", "c": "#c9a45c"}, "restaurante": {"n": "Restaurante", "brand": "Brasa & Sal", "c": "#d08a4a"}, "carros": {"n": "Loja de carros", "brand": "Kaze Motors", "c": "#e4363f"}, "estetica": {"n": "Clínica estética", "brand": "Aurea Clínica", "c": "#b08968"}, "nails": {"n": "Nail designer", "brand": "Rosé Nail Studio", "c": "#d9a3a8"}, "salao": {"n": "Salão de beleza", "brand": "Studio Bela Raiz", "c": "#b5637d"}, "detail": {"n": "Estética automotiva", "brand": "Lustro Detail", "c": "#4fb3ff"}};
+const PLAN={essencial:{n:'Essencial',p:'R$130',d:'Site bonito e limpo, sem animações nem efeitos.'},plus:{n:'Plus',p:'R$150',d:'Conteúdo que aparece suave ao rolar e botões que reagem ao toque.'},premium:{n:'Premium',p:'R$200',d:'Bolinha de luz no cursor, fotos com profundidade, cards em 3D e barra de progresso.'}};
 document.documentElement.classList.add('js');
-const h=document.getElementById('hero');
-h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect();h.style.setProperty('--x',((e.clientX-r.left)/r.width*100)+'%');h.style.setProperty('--y',((e.clientY-r.top)/r.height*100)+'%')});
+const B=document.body,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let plan='premium',pick='premium';
+function waLink(t){return WA?'https://wa.me/'+WA+'?text='+encodeURIComponent(t):'#planos'}
+function setWA(){const m=B.dataset.m,t=m?`Oi! Quero um site de ${NICHE[m].n.toLowerCase()} no plano ${PLAN[plan].n} (${PLAN[plan].p}).`:'Oi! Quero saber dos sites da VerticeX.';$$('.wa,#want').forEach(a=>a.href=waLink(t))}
+/* hero glow */
+const hx=$('#hx');hx.addEventListener('pointermove',e=>{const r=hx.getBoundingClientRect();hx.style.setProperty('--x',(e.clientX-r.left)/r.width*100+'%');hx.style.setProperty('--y',(e.clientY-r.top)/r.height*100+'%')});
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+function rearm(scope){$$(scope+' .rv').forEach((el,i)=>{el.classList.remove('on');el.style.setProperty('--d',(i%4)*0.08+'s');io.observe(el)})}
+rearm('#home');
+/* home pickers */
+$$('#picker button').forEach(b=>b.onclick=()=>{pick=b.dataset.pp;$$('#picker button').forEach(x=>x.classList.toggle('on',x===b))});
+$$('[data-pick]').forEach(a=>a.addEventListener('click',()=>{pick=a.dataset.pick;$$('#picker button').forEach(x=>x.classList.toggle('on',x.dataset.pp===pick))}));
+$$('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();location.hash='#/'+a.dataset.go+'/'+pick}));
+/* plano */
+function setPlan(p){plan=p;B.classList.remove('p-essencial','p-plus','p-premium');B.classList.add('p-'+p);
+$$('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+const P=PLAN[p];$('#pinfo').innerHTML=`Você está vendo o <b>${P.n} · ${P.p}</b><br>${P.d}`;
+if(B.dataset.m){history.replaceState(null,'','#/'+B.dataset.m+'/'+p);rearm('#models section[data-model="'+B.dataset.m+'"]');rearm('#models .mend')}
+$$('#models .ph img').forEach(i=>i.style.removeProperty('--py'));$$('#models .card').forEach(c=>c.style.transform='');setWA()}
+$$('.seg button').forEach(b=>b.onclick=()=>setPlan(b.dataset.p));
+/* rotas */
+function route(){const h=location.hash;const m=h.match(/^#\/(\w+)(?:\/(\w+))?/);
+if(m&&NICHE[m[1]]){B.classList.add('mode-model');B.dataset.m=m[1];B.style.setProperty('--accent',NICHE[m[1]].c);
+$('#mendT').textContent='Gostou da '+NICHE[m[1]].brand+'?';setPlan(PLAN[m[2]]?m[2]:pick);scrollTo(0,0);document.title=NICHE[m[1]].n+' · Modelo VerticeX'}
+else if(h==='#/'||h===''||h==='#'){B.classList.remove('mode-model');delete B.dataset.m;B.classList.remove('p-essencial','p-plus','p-premium');document.title='VerticeX — Sites para o seu negócio';setWA();
+if(h==='#/'){const a=$('#areas');setTimeout(()=>a.scrollIntoView(),0)}}}
+addEventListener('hashchange',route);
+/* botões de exemplo dentro do modelo */
+const toast=$('#toast');let tt;
+$('#models').addEventListener('click',e=>{const a=e.target.closest('a');if(!a||a.classList.contains('wa')||a.getAttribute('href')==='#/')return;
+if((a.getAttribute('href')||'').startsWith('#')){e.preventDefault();toast.textContent='Botão de exemplo: no seu site ele leva ao seu WhatsApp.';toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1800)}});
+/* Premium: bolinha de luz, paralaxe, tilt, progresso */
+const glow=$('#glow'),halo=$('#halo'),prog=$('#prog');let tx=innerWidth/2,ty=innerHeight/2,gx=tx,gy=ty,hxp=tx,hyp=ty,touch=!matchMedia('(hover:hover)').matches;
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){touch=false;tx=e.clientX;ty=e.clientY}},{passive:true});
+function loop(){if(B.classList.contains('p-premium')&&B.classList.contains('mode-model')){
+const d=document.documentElement,pr=d.scrollTop/Math.max(1,d.scrollHeight-innerHeight);prog.style.width=pr*100+'%';
+if(touch){tx=innerWidth-28;ty=80+pr*(innerHeight-160)}
+gx+=(tx-gx)*.35;gy+=(ty-gy)*.35;hxp+=(tx-hxp)*.08;hyp+=(ty-hyp)*.08;
+glow.style.transform=`translate(${gx}px,${gy}px)`;halo.style.transform=`translate(${hxp}px,${hyp}px)`;
+$$('#models section[data-model="'+B.dataset.m+'"] .ph img').forEach(i=>{const r=i.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){i.style.setProperty('--py',((r.top+r.height/2-innerHeight/2)*-.06).toFixed(1)+'px')}})}
+requestAnimationFrame(loop)}loop();
+$('#models').addEventListener('pointermove',e=>{if(!B.classList.contains('p-premium'))return;const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-6px)`});
+$('#models').addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget))c.style.transform=''});
 const CARS=[
 {img:'civic',n:'Honda Civic Touring',a:'2021',km:'38 mil km',p:'R$ 129.900',m:'1.5 turbo, gasolina',cv:'173 cv',tq:'22,4 kgfm',cb:'CVT automático',z:'8,6 s',cc:'11,8 km/l',ce:'14,4 km/l',pm:'517 litros',tr:'Dianteira',pos:['Motor turbo forte e econômico para o porte','Porta-malas de 517 litros, um dos maiores da categoria','Acabamento e conforto de sedã premium','Versão topo de linha, a mais completa do Civic']},
 {img:'compass',n:'Jeep Compass Limited TD350',a:'2022',km:'41 mil km',p:'R$ 142.500',m:'2.0 turbodiesel',cv:'170 cv',tq:'35,7 kgfm',cb:'Automático de 9 marchas',z:'10,7 s',cc:'10,4 km/l',ce:'13,0 km/l',pm:'476 litros',tr:'4x4',pos:['Diesel com tração 4x4, firme na estrada e na terra','Consumo baixo para um SUV desse tamanho','Torque alto, ótimo para viagem e carga','SUV médio mais vendido do Brasil em 2022']},
@@ -257,14 +417,8 @@ function closeCar(){dlg.classList.remove('open');document.body.style.overflow=''
 box.addEventListener('click',e=>{const b=e.target.closest('.car');if(b)openCar(+b.dataset.i)});
 dlg.addEventListener('click',e=>{if(e.target===dlg)closeCar()});
 dlg.addEventListener('keydown',e=>{if(e.key==='Escape')closeCar()});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-const p=document.getElementById('prog'),n=document.getElementById('vnav'),tabs=[...n.querySelectorAll('a')];
-const ids=['restaurante','carros','estetica','nails','salao','detail','barbearia'];
-function sc(){const d=document.documentElement,y=d.scrollTop;p.style.width=(y/(d.scrollHeight-innerHeight)*100)+'%';n.classList.toggle('show',y>h.offsetHeight*.7);
-let cur='';ids.forEach(id=>{const e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<innerHeight*.4)cur=id});
-tabs.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+cur))}
-addEventListener('scroll',sc,{passive:true});sc();
+
+route();setWA();
 }
 </script>
 </body>
