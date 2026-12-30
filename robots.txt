@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://verticex-modelos.vercel.app/sitemap.xml
